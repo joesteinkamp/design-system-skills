@@ -1,0 +1,13 @@
+{
+  "overrides": {
+    "component:1:2:no component match met deterministic or fuzzy threshold": {
+      "path": "extend-existing",
+      "confidence": 0.9,
+      "rationale": "Hybrid advisor confirmed Button as the best path.",
+      "recommended_component": {
+        "name": "Button",
+        "variant": "primary"
+      }
+    }
+  }
+}

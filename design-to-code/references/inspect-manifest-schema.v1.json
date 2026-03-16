@@ -1,0 +1,312 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentskills.io/schemas/design-inspect.manifest.v1.json",
+  "title": "design-inspect manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "source",
+    "nodes",
+    "components",
+    "tokens",
+    "layout",
+    "unresolved",
+    "confidence"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "design-inspect.manifest.v1"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target", "input", "file_key", "node_id", "inspected_at"],
+      "properties": {
+        "target": {
+          "type": "string",
+          "enum": ["figma"]
+        },
+        "input": {
+          "type": "string",
+          "minLength": 1
+        },
+        "file_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "node_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inspected_at": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/node"
+      }
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/component_match"
+      }
+    },
+    "tokens": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/token_match"
+      }
+    },
+    "layout": {
+      "$ref": "#/$defs/layout"
+    },
+    "unresolved": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/unresolved"
+      }
+    },
+    "confidence": {
+      "$ref": "#/$defs/confidence_summary"
+    }
+  },
+  "$defs": {
+    "mapping_confidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "score"],
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": ["exact", "fuzzy", "unresolved"]
+        },
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "type", "children"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "parent_id": {
+          "type": "string"
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "layout": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "type": "string"
+            },
+            "gap": {
+              "type": "number"
+            },
+            "alignment": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "component_match": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["node_id", "name", "confidence"],
+      "properties": {
+        "node_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "source_component_id": {
+          "type": "string"
+        },
+        "variant": {
+          "type": "string"
+        },
+        "props": {
+          "type": "object"
+        },
+        "confidence": {
+          "$ref": "#/$defs/mapping_confidence"
+        }
+      }
+    },
+    "token_match": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["node_id", "token", "value", "category", "confidence"],
+      "properties": {
+        "node_id": {
+          "type": "string"
+        },
+        "token": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "confidence": {
+          "$ref": "#/$defs/mapping_confidence"
+        }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["relationships", "spacing", "alignment"],
+      "properties": {
+        "relationships": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["parent_id", "child_id"],
+            "properties": {
+              "parent_id": {
+                "type": "string"
+              },
+              "child_id": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "spacing": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["node_id", "gap"],
+            "properties": {
+              "node_id": {
+                "type": "string"
+              },
+              "gap": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "alignment": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["node_id", "value"],
+            "properties": {
+              "node_id": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "unresolved": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "node_id", "reason"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["component", "token", "layout"]
+        },
+        "node_id": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "reason_code": {
+          "type": "string"
+        },
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "candidates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "confidence_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["overall", "mappings"],
+      "properties": {
+        "overall": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "mappings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kind", "node_id", "method", "score"],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": ["component", "token"]
+              },
+              "node_id": {
+                "type": "string"
+              },
+              "method": {
+                "type": "string",
+                "enum": ["exact", "fuzzy", "unresolved"]
+              },
+              "score": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "candidate": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

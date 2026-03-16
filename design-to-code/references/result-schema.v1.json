@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentskills.io/schemas/design-to-code.result.v1.json",
+  "title": "design-to-code result artifact v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "source",
+    "generation",
+    "touched_files",
+    "mapping_events",
+    "fallback_events",
+    "lint"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "design-to-code.result.v1"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "inspect_manifest_path",
+        "resolved_manifest_path",
+        "generated_at",
+        "target",
+        "project_root",
+        "entry_path"
+      ],
+      "properties": {
+        "inspect_manifest_path": { "type": "string", "minLength": 1 },
+        "resolved_manifest_path": { "type": "string", "minLength": 1 },
+        "generated_at": { "type": "string", "minLength": 1 },
+        "target": { "type": "string", "enum": ["figma"] },
+        "project_root": { "type": "string", "minLength": 1 },
+        "entry_path": { "type": "string", "minLength": 1 }
+      }
+    },
+    "generation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "screen_name",
+        "framework",
+        "design_system",
+        "design_system_package",
+        "fallback_library",
+        "nodes_total",
+        "decisions_total"
+      ],
+      "properties": {
+        "screen_name": { "type": "string", "minLength": 1 },
+        "framework": { "const": "react-tsx" },
+        "design_system": { "type": "string", "minLength": 1 },
+        "design_system_package": { "type": "string", "minLength": 1 },
+        "fallback_library": { "const": "@mui/material" },
+        "nodes_total": { "type": "number", "minimum": 0 },
+        "decisions_total": { "type": "number", "minimum": 0 }
+      }
+    },
+    "touched_files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "kind"],
+        "properties": {
+          "path": { "type": "string", "minLength": 1 },
+          "kind": { "type": "string", "enum": ["screen", "helper"] }
+        }
+      }
+    },
+    "mapping_events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["node_id", "path", "component_source", "detail"],
+        "properties": {
+          "node_id": { "type": "string", "minLength": 1 },
+          "path": { "type": "string", "enum": ["extend-existing", "create-component", "one-off", "implicit"] },
+          "component_source": { "type": "string", "enum": ["design-system", "mui", "one-off"] },
+          "detail": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "fallback_events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "node_id", "detail"],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "component-fallback",
+              "token-fallback",
+              "unresolved-one-off",
+              "create-component-one-off",
+              "human-override-one-off"
+            ]
+          },
+          "node_id": { "type": "string", "minLength": 1 },
+          "detail": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "lint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "design"],
+      "properties": {
+        "code": { "$ref": "#/$defs/lint_result" },
+        "design": { "$ref": "#/$defs/lint_result" }
+      }
+    }
+  },
+  "$defs": {
+    "lint_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["configured", "attempted", "passed", "auto_fix_attempted"],
+      "properties": {
+        "configured": { "type": "boolean" },
+        "attempted": { "type": "boolean" },
+        "passed": { "type": "boolean" },
+        "auto_fix_attempted": { "type": "boolean" },
+        "command": { "type": "string" },
+        "exit_code": { "type": "number" },
+        "output": { "type": "string" }
+      }
+    }
+  }
+}

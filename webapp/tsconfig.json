@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "outDir": "dist",
+    "types": ["node"]
+  },
+  "include": ["*.ts", "../add-component/scripts/**/*.ts", "../design-token/scripts/**/*.ts", "../design-sync/scripts/**/*.ts", "../docs/scripts/**/*.ts", "../explainer/scripts/**/*.ts", "../design-inspect/scripts/**/*.ts", "../design-map/scripts/**/*.ts", "../design-to-code/scripts/**/*.ts", "../shared/**/*.ts"]
+}

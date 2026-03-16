@@ -1,0 +1,16 @@
+{
+  "components": {
+    "directory": "src/components",
+    "fileExtension": ".tsx",
+    "stylingLibrary": "cva",
+    "propsConvention": "{Name}Props",
+    "testFramework": "vitest",
+    "storybook": true,
+    "figmaCodeConnect": true
+  },
+  "tokens": {
+    "directory": "tokens",
+    "tiers": ["primitive", "semantic", "component"],
+    "categories": ["color", "spacing", "typography", "elevation", "border", "motion"]
+  }
+}

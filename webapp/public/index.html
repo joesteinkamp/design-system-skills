@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DS Agent Skills</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="app-header">
+      <div class="header-content">
+        <h1 class="logo">DS Agent Skills</h1>
+        <p class="tagline">Design System Automation Toolkit</p>
+        <div class="header-actions">
+          <button class="header-btn" id="settings-btn" title="Settings">&#9881;</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <nav class="skill-nav" id="skill-nav">
+        <div class="nav-section">
+          <h3 class="nav-section-title">Deterministic CLI</h3>
+          <div class="nav-items" id="deterministic-skills"></div>
+        </div>
+        <div class="nav-section">
+          <h3 class="nav-section-title">Hybrid (CLI + LLM)</h3>
+          <div class="nav-items" id="hybrid-skills"></div>
+        </div>
+        <div class="nav-section">
+          <h3 class="nav-section-title">LLM-Assisted</h3>
+          <div class="nav-items" id="non-deterministic-skills"></div>
+        </div>
+        <div class="nav-section history-section" id="history-section">
+          <h3 class="nav-section-title">Run History</h3>
+          <div class="nav-items" id="history-items"></div>
+        </div>
+      </nav>
+
+      <section class="skill-panel" id="skill-panel">
+        <div class="empty-state" id="empty-state">
+          <div class="empty-icon">&#9881;</div>
+          <h2>Select a skill to get started</h2>
+          <p>Choose from the sidebar to configure and run a design system agent skill.</p>
+        </div>
+
+        <div class="skill-content hidden" id="skill-content">
+          <div class="skill-header">
+            <div class="skill-title-row">
+              <h2 id="skill-title"></h2>
+              <span class="skill-badge" id="skill-badge"></span>
+            </div>
+            <p class="skill-description" id="skill-description"></p>
+            <div class="skill-external-note hidden" id="skill-external-note"></div>
+          </div>
+
+          <form class="skill-form" id="skill-form">
+            <div class="form-fields" id="form-fields"></div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="run-btn">
+                <span class="btn-icon">&#9654;</span> Run Skill
+              </button>
+              <button type="button" class="btn btn-secondary" id="load-example-btn">Load Example</button>
+              <button type="button" class="btn btn-secondary" id="clear-btn">Clear</button>
+              <label class="demo-toggle" title="Use built-in sample project">
+                <input type="checkbox" id="demo-mode" checked>
+                <span>Demo Mode</span>
+              </label>
+            </div>
+          </form>
+
+          <div class="results-section hidden" id="results-section">
+            <div class="results-header">
+              <h3>Results</h3>
+              <div class="result-status" id="result-status"></div>
+            </div>
+
+            <div class="result-meta" id="result-meta"></div>
+
+            <div class="warnings-panel hidden" id="warnings-panel">
+              <h4>Warnings</h4>
+              <div class="warnings-list" id="warnings-list"></div>
+            </div>
+
+            <div class="artifacts-panel hidden" id="artifacts-panel">
+              <h4>Artifacts</h4>
+              <div class="artifact-tabs" id="artifact-tabs"></div>
+              <div class="artifact-content" id="artifact-content"></div>
+            </div>
+
+            <div class="generated-panel hidden" id="generated-panel">
+              <h4>Generated Source Files</h4>
+              <div class="artifact-tabs" id="generated-tabs"></div>
+              <div class="artifact-content" id="generated-content"></div>
+            </div>
+
+            <div class="next-steps-panel hidden" id="next-steps-panel">
+              <h4>Pipe to Next Skill</h4>
+              <div class="next-steps-buttons" id="next-steps-buttons"></div>
+            </div>
+
+            <div class="argv-panel" id="argv-panel">
+              <h4>CLI Command</h4>
+              <pre class="argv-display" id="argv-display"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="settings-overlay hidden" id="settings-overlay"></div>
+    <aside class="settings-panel hidden" id="settings-panel">
+      <div class="settings-header">
+        <h2>Settings</h2>
+        <button class="settings-close" id="settings-close">&times;</button>
+      </div>
+      <div class="settings-body">
+        <!-- Figma MCP Section -->
+        <div class="settings-section">
+          <div class="settings-section-header">
+            <h3>Figma MCP Server</h3>
+            <span class="connection-status" id="figma-status"></span>
+          </div>
+          <div class="setup-steps">
+            <div class="setup-step"><span class="step-number">1</span> Open the <strong>Figma desktop app</strong></div>
+            <div class="setup-step"><span class="step-number">2</span> Enter <strong>Dev Mode</strong> (<kbd>Shift</kbd> + <kbd>D</kbd>)</div>
+            <div class="setup-step"><span class="step-number">3</span> In the MCP server section, click <strong>"Enable desktop MCP server"</strong></div>
+            <div class="setup-step"><span class="step-number">4</span> Click <strong>Connect</strong> below</div>
+          </div>
+
+          <div class="settings-field">
+            <label for="figma-server-url">Server URL</label>
+            <input type="text" id="figma-server-url" value="http://127.0.0.1:3845/mcp" autocomplete="off">
+            <span class="field-help">Local desktop server (default) or remote server URL</span>
+          </div>
+
+          <div class="settings-actions">
+            <button class="btn btn-sm btn-secondary" id="figma-test-btn" type="button">Test Connection</button>
+            <span class="test-result" id="figma-test-result"></span>
+          </div>
+        </div>
+
+        <!-- AI Model Section -->
+        <div class="settings-section">
+          <div class="settings-section-header">
+            <h3>AI Model</h3>
+            <span class="connection-status" id="ai-status"></span>
+          </div>
+          <p class="settings-section-desc">Configure an AI model for LLM-assisted skills (Docs, Explainer). Supports Anthropic Claude, OpenAI, or any OpenAI-compatible API.</p>
+
+          <div class="settings-field">
+            <label for="ai-provider">Provider</label>
+            <select id="ai-provider">
+              <option value="anthropic">Anthropic (Claude)</option>
+              <option value="openai">OpenAI</option>
+              <option value="google">Google (Gemini)</option>
+              <option value="custom">Custom (OpenAI-compatible)</option>
+            </select>
+          </div>
+
+          <div class="settings-field">
+            <label for="ai-model">Model</label>
+            <select id="ai-model">
+              <!-- Options populated by JS based on provider -->
+            </select>
+            <input type="text" id="ai-model-custom" class="hidden" placeholder="e.g. my-model-v1">
+          </div>
+
+          <div class="settings-field">
+            <label for="ai-api-key">API Key</label>
+            <div class="token-input-group">
+              <input type="password" id="ai-api-key" placeholder="sk-..." autocomplete="off">
+              <button class="btn btn-sm btn-secondary" id="ai-toggle-visibility" type="button" title="Toggle visibility">&#128065;</button>
+            </div>
+          </div>
+
+          <div class="settings-field hidden" id="ai-base-url-field">
+            <label for="ai-base-url">Base URL</label>
+            <input type="text" id="ai-base-url" placeholder="https://api.example.com">
+            <span class="field-help">Required for custom providers, optional for Anthropic/OpenAI</span>
+          </div>
+
+          <div class="settings-field checkbox-field">
+            <input type="checkbox" id="ai-enabled">
+            <label for="ai-enabled">Enable AI model</label>
+          </div>
+
+          <div class="settings-actions">
+            <button class="btn btn-sm btn-secondary" id="ai-test-btn">Test Connection</button>
+            <span class="test-result" id="ai-test-result"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-footer">
+        <button class="btn btn-primary" id="settings-save-btn">Save Settings</button>
+        <button class="btn btn-secondary" id="settings-cancel-btn">Cancel</button>
+      </div>
+    </aside>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

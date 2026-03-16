@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentskills.io/schemas/docs.machine-spec.v1.json",
+  "title": "docs machine-spec artifact v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "source",
+    "components"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "docs.machine-spec.v1"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["project_root", "generated_at"],
+      "properties": {
+        "project_root": { "type": "string", "minLength": 1 },
+        "generated_at": { "type": "string", "minLength": 1 }
+      }
+    },
+    "components": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/component_spec" }
+    }
+  },
+  "$defs": {
+    "component_spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "file_path", "props", "variants"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "file_path": { "type": "string", "minLength": 1 },
+        "props": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/prop_definition" }
+        },
+        "variants": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/variant_info" }
+        },
+        "description": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": ["stable", "beta", "deprecated"]
+        }
+      }
+    },
+    "prop_definition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "type", "required"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "type": { "type": "string", "minLength": 1 },
+        "required": { "type": "boolean" },
+        "default_value": { "type": "string" },
+        "description": { "type": "string" }
+      }
+    },
+    "variant_info": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "values"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "values": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

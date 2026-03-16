@@ -1,0 +1,116 @@
+{
+  "schema_version": "code-lint.report.v1",
+  "source": {
+    "project_root": "/tmp/code-lint-project-RdKjiu",
+    "entry_path": "src/Button.tsx",
+    "linted_at": "2026-03-16T03:26:47.214Z"
+  },
+  "summary": {
+    "files_scanned": 1,
+    "checks_run": 6,
+    "errors": 1,
+    "warnings": 7,
+    "suggestions": 1,
+    "pass": false
+  },
+  "checks": [
+    {
+      "id": "token-usage",
+      "status": "warn",
+      "detail": "errors=0, warnings=2, suggestions=0"
+    },
+    {
+      "id": "accessibility",
+      "status": "fail",
+      "detail": "errors=1, warnings=1, suggestions=0"
+    },
+    {
+      "id": "ref-and-types",
+      "status": "warn",
+      "detail": "errors=0, warnings=1, suggestions=1"
+    },
+    {
+      "id": "variant-naming",
+      "status": "pass",
+      "detail": "errors=0, warnings=0, suggestions=0"
+    },
+    {
+      "id": "coverage",
+      "status": "warn",
+      "detail": "errors=0, warnings=2, suggestions=0"
+    },
+    {
+      "id": "size-limit",
+      "status": "warn",
+      "detail": "errors=0, warnings=1, suggestions=0"
+    }
+  ],
+  "violations": [
+    {
+      "rule_id": "token-usage/no-hardcoded-color",
+      "severity": "warning",
+      "message": "Avoid hardcoded hex colors; use design tokens.",
+      "file": "src/Button.tsx",
+      "line": 5,
+      "suggestion": "Replace with a semantic token variable."
+    },
+    {
+      "rule_id": "token-usage/no-hardcoded-spacing",
+      "severity": "warning",
+      "message": "Avoid hardcoded pixel spacing; use spacing tokens.",
+      "file": "src/Button.tsx",
+      "line": 5,
+      "suggestion": "Use spacing scale tokens instead of px literals."
+    },
+    {
+      "rule_id": "a11y/clickable-div",
+      "severity": "warning",
+      "message": "Avoid clickable divs without button semantics.",
+      "file": "src/Button.tsx",
+      "line": 5,
+      "suggestion": "Use <button> or add keyboard handlers with role semantics."
+    },
+    {
+      "rule_id": "a11y/img-alt-required",
+      "severity": "error",
+      "message": "Image elements must include an alt attribute.",
+      "file": "src/Button.tsx",
+      "line": 6,
+      "suggestion": "Add an appropriate alt text or alt=\"\" for decorative images."
+    },
+    {
+      "rule_id": "react/forward-ref",
+      "severity": "suggestion",
+      "message": "Component does not appear to use forwardRef.",
+      "file": "src/Button.tsx",
+      "suggestion": "Prefer forwardRef for reusable DS components."
+    },
+    {
+      "rule_id": "typescript/props-typing",
+      "severity": "warning",
+      "message": "Component is missing an explicit *Props type/interface.",
+      "file": "src/Button.tsx",
+      "suggestion": "Define and export a strongly typed props contract."
+    },
+    {
+      "rule_id": "coverage/test-file",
+      "severity": "warning",
+      "message": "Component entry is missing a colocated test file.",
+      "file": "src/Button.tsx",
+      "suggestion": "Add a .test.tsx (or .spec.tsx) file covering primary variants and states."
+    },
+    {
+      "rule_id": "coverage/story-file",
+      "severity": "warning",
+      "message": "Component entry is missing a colocated story file.",
+      "file": "src/Button.tsx",
+      "suggestion": "Add a .stories.tsx file for visual regression and docs coverage."
+    },
+    {
+      "rule_id": "size-limit/config",
+      "severity": "warning",
+      "message": "No size-limit configuration file was found.",
+      "suggestion": "Add .size-limit.json or package.json#size-limit and register this component."
+    }
+  ]
+}

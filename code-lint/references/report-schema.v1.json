@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentskills.io/schemas/code-lint.report.v1.json",
+  "title": "code-lint report artifact v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "source", "summary", "checks", "violations"],
+  "properties": {
+    "schema_version": { "const": "code-lint.report.v1" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["project_root", "linted_at"],
+      "properties": {
+        "project_root": { "type": "string", "minLength": 1 },
+        "entry_path": { "type": "string", "minLength": 1 },
+        "linted_at": { "type": "string", "minLength": 1 }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "files_scanned",
+        "checks_run",
+        "errors",
+        "warnings",
+        "suggestions",
+        "pass"
+      ],
+      "properties": {
+        "files_scanned": { "type": "integer", "minimum": 0 },
+        "checks_run": { "type": "integer", "minimum": 0 },
+        "errors": { "type": "integer", "minimum": 0 },
+        "warnings": { "type": "integer", "minimum": 0 },
+        "suggestions": { "type": "integer", "minimum": 0 },
+        "pass": { "type": "boolean" }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "status", "detail"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "status": { "type": "string", "enum": ["pass", "warn", "fail"] },
+          "detail": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "violations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["rule_id", "severity", "message"],
+        "properties": {
+          "rule_id": { "type": "string", "minLength": 1 },
+          "severity": {
+            "type": "string",
+            "enum": ["error", "warning", "suggestion"]
+          },
+          "message": { "type": "string", "minLength": 1 },
+          "file": { "type": "string", "minLength": 1 },
+          "line": { "type": "integer", "minimum": 1 },
+          "suggestion": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

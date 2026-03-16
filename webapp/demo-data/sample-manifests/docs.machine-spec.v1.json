@@ -1,0 +1,31 @@
+{
+  "schema_version": "docs.machine-spec.v1",
+  "source": {
+    "project_root": "/sample-project",
+    "generated_at": "2025-01-15T10:10:00.000Z"
+  },
+  "components": [
+    {
+      "name": "Button",
+      "file_path": "src/components/Button/Button.tsx",
+      "props": [
+        { "name": "variant", "type": "\"primary\" | \"secondary\" | \"ghost\"", "required": false, "default_value": "primary" },
+        { "name": "size", "type": "\"sm\" | \"md\" | \"lg\"", "required": false, "default_value": "md" }
+      ],
+      "variants": [
+        { "name": "variant", "values": ["primary", "secondary", "ghost"] },
+        { "name": "size", "values": ["sm", "md", "lg"] }
+      ]
+    },
+    {
+      "name": "Card",
+      "file_path": "src/components/Card/Card.tsx",
+      "props": [
+        { "name": "elevation", "type": "\"flat\" | \"raised\" | \"floating\"", "required": false, "default_value": "flat" }
+      ],
+      "variants": [
+        { "name": "elevation", "values": ["flat", "raised", "floating"] }
+      ]
+    }
+  ]
+}

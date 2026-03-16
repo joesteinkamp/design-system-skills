@@ -1,0 +1,13 @@
+{
+  "components": [
+    {
+      "id": "cmp.button",
+      "name": "Button",
+      "aliases": ["CTA Button"]
+    },
+    {
+      "id": "cmp.badge",
+      "name": "Badge"
+    }
+  ]
+}

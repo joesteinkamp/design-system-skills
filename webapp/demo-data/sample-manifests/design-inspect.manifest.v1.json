@@ -1,0 +1,55 @@
+{
+  "schema_version": "design-inspect.manifest.v1",
+  "source": {
+    "file_key": "demo-figma-file",
+    "file_name": "Sample Design System",
+    "inspected_at": "2025-01-15T10:00:00.000Z"
+  },
+  "screens": [
+    {
+      "name": "LoginPanel",
+      "node_id": "1:100",
+      "elements": [
+        {
+          "node_id": "1:101",
+          "name": "LoginButton",
+          "type": "INSTANCE",
+          "component_name": "Button",
+          "resolved": true,
+          "props": { "variant": "primary", "size": "lg" },
+          "layout": { "x": 120, "y": 340, "width": 280, "height": 48 }
+        },
+        {
+          "node_id": "1:102",
+          "name": "SignupButton",
+          "type": "INSTANCE",
+          "component_name": "Button",
+          "resolved": true,
+          "props": { "variant": "ghost", "size": "md" },
+          "layout": { "x": 120, "y": 400, "width": 280, "height": 40 }
+        },
+        {
+          "node_id": "1:103",
+          "name": "ContentCard",
+          "type": "INSTANCE",
+          "component_name": "Card",
+          "resolved": true,
+          "props": { "elevation": "raised" },
+          "layout": { "x": 40, "y": 80, "width": 360, "height": 500 }
+        },
+        {
+          "node_id": "1:104",
+          "name": "ErrorMessage",
+          "type": "TEXT",
+          "component_name": null,
+          "resolved": false,
+          "props": {},
+          "layout": { "x": 120, "y": 300, "width": 280, "height": 24 },
+          "unresolved_reason": "no_matching_component"
+        }
+      ]
+    }
+  ],
+  "components_found": ["Button", "Card"],
+  "unresolved_count": 1
+}

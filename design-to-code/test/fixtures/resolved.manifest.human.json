@@ -1,0 +1,64 @@
+{
+  "schema_version": "design-map.resolved.v1",
+  "source": {
+    "inspect_manifest_path": "/tmp/inspect.manifest.valid.json",
+    "inspect_schema_version": "design-inspect.manifest.v1",
+    "input_target": "figma",
+    "input_file_key": "abc",
+    "input_node_id": "1:1",
+    "resolved_at": "2026-03-07T00:10:00.000Z"
+  },
+  "policy": {
+    "mode": "hybrid",
+    "deterministic_version": "v1",
+    "human_override_threshold": 0.75
+  },
+  "cache": {
+    "path": "/tmp/.cache.json",
+    "enabled": true,
+    "hits": 0,
+    "writes": 1,
+    "errors": []
+  },
+  "decisions": [
+    {
+      "unresolved_ref": {
+        "kind": "component",
+        "node_id": "1:3",
+        "reason": "No component match met deterministic or fuzzy threshold."
+      },
+      "path": "extend-existing",
+      "rationale": "Badge mapping needs human review.",
+      "confidence": 0.62,
+      "human_override_required": true,
+      "guardrail_checks": [
+        {
+          "name": "docs-alignment",
+          "status": "warn",
+          "detail": "Low confidence mapping."
+        }
+      ],
+      "recommended_component": {
+        "name": "Badge"
+      }
+    }
+  ],
+  "unresolved_remaining": [
+    {
+      "kind": "layout",
+      "node_id": "1:4",
+      "reason": "Layout unresolved and requires one-off fallback."
+    }
+  ],
+  "summary": {
+    "total_unresolved": 2,
+    "resolved_count": 1,
+    "remaining_count": 1,
+    "human_override_count": 1,
+    "path_counts": {
+      "extend-existing": 1,
+      "create-component": 0,
+      "one-off": 0
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "tokens": [
+    {
+      "name": "space.4",
+      "category": "spacing",
+      "value": "16px"
+    },
+    {
+      "name": "color.text.primary",
+      "category": "color",
+      "value": "#111111"
+    },
+    {
+      "name": "type.body.md",
+      "category": "typography",
+      "value": "16/24"
+    }
+  ]
+}

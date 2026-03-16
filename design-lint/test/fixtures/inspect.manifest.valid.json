@@ -1,0 +1,66 @@
+{
+  "schema_version": "design-inspect.manifest.v1",
+  "source": {
+    "target": "figma",
+    "input": "https://www.figma.com/design/abc/Example?node-id=1-2",
+    "file_key": "abc",
+    "node_id": "1:2",
+    "inspected_at": "2026-03-07T00:00:00.000Z"
+  },
+  "nodes": [
+    {
+      "id": "1:2",
+      "name": "Checkout Desktop",
+      "type": "FRAME",
+      "children": ["1:3"]
+    },
+    {
+      "id": "1:3",
+      "name": "Card",
+      "type": "FRAME",
+      "parent_id": "1:2",
+      "children": []
+    }
+  ],
+  "components": [],
+  "tokens": [
+    {
+      "node_id": "1:3",
+      "token": "text/default",
+      "value": "#666666",
+      "category": "text",
+      "confidence": { "method": "exact", "score": 1 }
+    },
+    {
+      "node_id": "1:3",
+      "token": "background/default",
+      "value": "#777777",
+      "category": "background",
+      "confidence": { "method": "exact", "score": 1 }
+    },
+    {
+      "node_id": "1:3",
+      "token": "font/size/custom",
+      "value": "13px",
+      "category": "typography",
+      "confidence": { "method": "fuzzy", "score": 0.7 }
+    }
+  ],
+  "layout": {
+    "relationships": [{ "parent_id": "1:2", "child_id": "1:3" }],
+    "spacing": [{ "node_id": "1:3", "gap": 7 }],
+    "alignment": []
+  },
+  "unresolved": [
+    {
+      "kind": "component",
+      "node_id": "1:3",
+      "reason": "Detached local override found",
+      "reason_code": "detached_override"
+    }
+  ],
+  "confidence": {
+    "overall": 0.83,
+    "mappings": []
+  }
+}

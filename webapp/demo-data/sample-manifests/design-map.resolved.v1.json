@@ -1,0 +1,28 @@
+{
+  "schema_version": "design-map.resolved.v1",
+  "source": {
+    "inspect_manifest": "design-inspect.manifest.v1.json",
+    "resolved_at": "2025-01-15T10:05:00.000Z"
+  },
+  "screens": [
+    {
+      "name": "LoginPanel",
+      "resolutions": [
+        {
+          "node_id": "1:104",
+          "original_name": "ErrorMessage",
+          "decision": "create_new",
+          "component_name": "InlineAlert",
+          "props": { "severity": "error" },
+          "rationale": "Error text should use InlineAlert component for consistent error messaging."
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total_resolved": 1,
+    "create_new": 1,
+    "map_existing": 0,
+    "skip": 0
+  }
+}

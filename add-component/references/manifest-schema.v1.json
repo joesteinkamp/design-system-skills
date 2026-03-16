@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "add-component.manifest.v1",
+  "type": "object",
+  "required": ["schema_version", "source", "component", "generated_files"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "add-component.manifest.v1"
+    },
+    "source": {
+      "type": "object",
+      "required": ["project_root", "created_at"],
+      "additionalProperties": false,
+      "properties": {
+        "project_root": {
+          "type": "string",
+          "minLength": 1
+        },
+        "created_at": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "component": {
+      "type": "object",
+      "required": ["name", "category", "variants"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "type": "string",
+          "enum": ["primitive", "composite", "layout", "feedback", "navigation"]
+        },
+        "variants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VariantDefinition"
+          }
+        }
+      }
+    },
+    "generated_files": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ScaffoldedFile"
+      }
+    }
+  },
+  "$defs": {
+    "VariantDefinition": {
+      "type": "object",
+      "required": ["name", "values"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "ScaffoldedFile": {
+      "type": "object",
+      "required": ["path", "kind"],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["component", "test", "story", "figma-binding", "tokens", "registry"]
+        }
+      }
+    }
+  }
+}

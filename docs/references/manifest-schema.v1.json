@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentskills.io/schemas/docs.manifest.v1.json",
+  "title": "docs manifest artifact v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "source",
+    "target",
+    "components",
+    "file_conventions"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "docs.manifest.v1"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["project_root", "generated_at"],
+      "properties": {
+        "project_root": { "type": "string", "minLength": 1 },
+        "generated_at": { "type": "string", "minLength": 1 }
+      }
+    },
+    "target": {
+      "type": "string",
+      "enum": ["human", "machine", "both"]
+    },
+    "components": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/component_spec" }
+    },
+    "file_conventions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mdx_pattern", "css_pattern"],
+      "properties": {
+        "mdx_pattern": { "type": "string", "minLength": 1 },
+        "css_pattern": { "type": "string", "minLength": 1 }
+      }
+    }
+  },
+  "$defs": {
+    "component_spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "file_path", "props", "variants"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "file_path": { "type": "string", "minLength": 1 },
+        "props": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/prop_definition" }
+        },
+        "variants": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/variant_info" }
+        },
+        "description": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": ["stable", "beta", "deprecated"]
+        }
+      }
+    },
+    "prop_definition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "type", "required"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "type": { "type": "string", "minLength": 1 },
+        "required": { "type": "boolean" },
+        "default_value": { "type": "string" },
+        "description": { "type": "string" }
+      }
+    },
+    "variant_info": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "values"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "values": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

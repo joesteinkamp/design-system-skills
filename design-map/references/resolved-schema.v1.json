@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentskills.io/schemas/design-map.resolved.v1.json",
+  "title": "design-map resolved artifact v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "source",
+    "policy",
+    "cache",
+    "decisions",
+    "unresolved_remaining",
+    "summary"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "design-map.resolved.v1"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "inspect_manifest_path",
+        "inspect_schema_version",
+        "resolved_at"
+      ],
+      "properties": {
+        "inspect_manifest_path": { "type": "string", "minLength": 1 },
+        "inspect_schema_version": { "type": "string", "minLength": 1 },
+        "input_target": { "type": "string" },
+        "input_file_key": { "type": "string" },
+        "input_node_id": { "type": "string" },
+        "resolved_at": { "type": "string", "minLength": 1 }
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "deterministic_version", "human_override_threshold"],
+      "properties": {
+        "mode": { "const": "hybrid" },
+        "deterministic_version": { "const": "v1" },
+        "human_override_threshold": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "cache": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "enabled", "hits", "writes", "errors"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "enabled": { "type": "boolean" },
+        "hits": { "type": "number", "minimum": 0 },
+        "writes": { "type": "number", "minimum": 0 },
+        "errors": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/decision"
+      }
+    },
+    "unresolved_remaining": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/unresolved_ref"
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total_unresolved", "resolved_count", "remaining_count", "human_override_count", "path_counts"],
+      "properties": {
+        "total_unresolved": { "type": "number", "minimum": 0 },
+        "resolved_count": { "type": "number", "minimum": 0 },
+        "remaining_count": { "type": "number", "minimum": 0 },
+        "human_override_count": { "type": "number", "minimum": 0 },
+        "path_counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["extend-existing", "create-component", "one-off"],
+          "properties": {
+            "extend-existing": { "type": "number", "minimum": 0 },
+            "create-component": { "type": "number", "minimum": 0 },
+            "one-off": { "type": "number", "minimum": 0 }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "unresolved_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "node_id", "reason"],
+      "properties": {
+        "kind": { "type": "string", "enum": ["component", "token", "layout"] },
+        "node_id": { "type": "string", "minLength": 1 },
+        "reason": { "type": "string", "minLength": 1 }
+      }
+    },
+    "guardrail_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "status", "detail"],
+      "properties": {
+        "name": { "type": "string", "enum": ["docs-alignment", "token-foundation", "lint-gating"] },
+        "status": { "type": "string", "enum": ["pass", "warn", "fail"] },
+        "detail": { "type": "string", "minLength": 1 }
+      }
+    },
+    "recommended_component": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "variant": { "type": "string" },
+        "props": { "type": "object" }
+      }
+    },
+    "component_spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "purpose", "props", "variants", "token_requirements"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "purpose": { "type": "string", "minLength": 1 },
+        "props": { "type": "array", "items": { "type": "string" } },
+        "variants": { "type": "array", "items": { "type": "string" } },
+        "token_requirements": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "one_off_spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["layout_instructions", "token_requirements", "lint_required"],
+      "properties": {
+        "layout_instructions": { "type": "string", "minLength": 1 },
+        "token_requirements": { "type": "array", "items": { "type": "string" } },
+        "lint_required": { "const": true }
+      }
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["unresolved_ref", "path", "rationale", "confidence", "human_override_required", "guardrail_checks"],
+      "properties": {
+        "unresolved_ref": { "$ref": "#/$defs/unresolved_ref" },
+        "path": { "type": "string", "enum": ["extend-existing", "create-component", "one-off"] },
+        "rationale": { "type": "string", "minLength": 1 },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "human_override_required": { "type": "boolean" },
+        "guardrail_checks": { "type": "array", "items": { "$ref": "#/$defs/guardrail_check" } },
+        "recommended_component": { "$ref": "#/$defs/recommended_component" },
+        "component_spec": { "$ref": "#/$defs/component_spec" },
+        "one_off_spec": { "$ref": "#/$defs/one_off_spec" }
+      }
+    }
+  }
+}

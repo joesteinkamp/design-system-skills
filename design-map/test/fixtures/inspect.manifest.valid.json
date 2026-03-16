@@ -1,0 +1,112 @@
+{
+  "schema_version": "design-inspect.manifest.v1",
+  "source": {
+    "target": "figma",
+    "input": "https://www.figma.com/design/abc/Example?node-id=1-1",
+    "file_key": "abc",
+    "node_id": "1:1",
+    "inspected_at": "2026-03-07T00:00:00.000Z"
+  },
+  "nodes": [
+    {
+      "id": "1:1",
+      "name": "Hero Card",
+      "type": "FRAME",
+      "children": ["1:2", "1:3"],
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 16,
+        "alignment": "MIN"
+      }
+    },
+    {
+      "id": "1:2",
+      "name": "Primary CTA",
+      "type": "INSTANCE",
+      "parent_id": "1:1",
+      "children": []
+    },
+    {
+      "id": "1:3",
+      "name": "Price Badge",
+      "type": "TEXT",
+      "parent_id": "1:1",
+      "children": []
+    }
+  ],
+  "components": [],
+  "tokens": [],
+  "layout": {
+    "relationships": [
+      {
+        "parent_id": "1:1",
+        "child_id": "1:2"
+      },
+      {
+        "parent_id": "1:1",
+        "child_id": "1:3"
+      }
+    ],
+    "spacing": [
+      {
+        "node_id": "1:1",
+        "gap": 16
+      }
+    ],
+    "alignment": [
+      {
+        "node_id": "1:1",
+        "value": "MIN"
+      }
+    ]
+  },
+  "unresolved": [
+    {
+      "kind": "component",
+      "node_id": "1:2",
+      "reason": "No component match met deterministic or fuzzy threshold.",
+      "score": 0.63,
+      "candidates": ["Button"]
+    },
+    {
+      "kind": "token",
+      "node_id": "1:3",
+      "reason": "No token match met threshold for color value #ff0000.",
+      "score": 0.2,
+      "candidates": ["color.text.primary"]
+    },
+    {
+      "kind": "layout",
+      "node_id": "1:1",
+      "reason": "Layout structure did not map cleanly to known patterns.",
+      "score": 0.4,
+      "candidates": ["Stack"]
+    }
+  ],
+  "confidence": {
+    "overall": 0.4,
+    "mappings": [
+      {
+        "kind": "component",
+        "node_id": "1:2",
+        "method": "unresolved",
+        "score": 0.63,
+        "candidate": "Button"
+      },
+      {
+        "kind": "token",
+        "node_id": "1:3",
+        "method": "unresolved",
+        "score": 0.2,
+        "candidate": "color.text.primary"
+      },
+      {
+        "kind": "component",
+        "node_id": "1:1",
+        "method": "unresolved",
+        "score": 0.4,
+        "candidate": "Stack"
+      }
+    ]
+  }
+}

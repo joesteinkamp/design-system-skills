@@ -1,0 +1,122 @@
+{
+  "schema_version": "design-inspect.manifest.v1",
+  "source": {
+    "target": "figma",
+    "input": "https://www.figma.com/design/abc/Example?node-id=1-1",
+    "file_key": "abc",
+    "node_id": "1:1",
+    "inspected_at": "2026-03-07T00:00:00.000Z"
+  },
+  "nodes": [
+    {
+      "id": "1:1",
+      "name": "Checkout Panel",
+      "type": "FRAME",
+      "children": ["1:2", "1:3", "1:4"],
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 16,
+        "alignment": "MIN"
+      }
+    },
+    {
+      "id": "1:2",
+      "name": "Primary CTA",
+      "type": "INSTANCE",
+      "parent_id": "1:1",
+      "children": []
+    },
+    {
+      "id": "1:3",
+      "name": "Status Pill",
+      "type": "INSTANCE",
+      "parent_id": "1:1",
+      "children": []
+    },
+    {
+      "id": "1:4",
+      "name": "Price Text",
+      "type": "TEXT",
+      "parent_id": "1:1",
+      "children": []
+    }
+  ],
+  "components": [
+    {
+      "node_id": "1:2",
+      "name": "Button",
+      "confidence": {
+        "method": "exact",
+        "score": 1
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "node_id": "1:1",
+      "token": "space.4",
+      "value": "16px",
+      "category": "spacing",
+      "confidence": {
+        "method": "exact",
+        "score": 1
+      }
+    }
+  ],
+  "layout": {
+    "relationships": [
+      {
+        "parent_id": "1:1",
+        "child_id": "1:2"
+      },
+      {
+        "parent_id": "1:1",
+        "child_id": "1:3"
+      },
+      {
+        "parent_id": "1:1",
+        "child_id": "1:4"
+      }
+    ],
+    "spacing": [
+      {
+        "node_id": "1:1",
+        "gap": 16
+      }
+    ],
+    "alignment": [
+      {
+        "node_id": "1:1",
+        "value": "MIN"
+      }
+    ]
+  },
+  "unresolved": [
+    {
+      "kind": "token",
+      "node_id": "1:4",
+      "reason": "No token match met threshold for color value #cc0000.",
+      "score": 0.2,
+      "candidates": ["color.text.primary"]
+    }
+  ],
+  "confidence": {
+    "overall": 0.72,
+    "mappings": [
+      {
+        "kind": "component",
+        "node_id": "1:2",
+        "method": "exact",
+        "score": 1,
+        "candidate": "Button"
+      },
+      {
+        "kind": "token",
+        "node_id": "1:4",
+        "method": "unresolved",
+        "score": 0.2,
+        "candidate": "color.text.primary"
+      }
+    ]
+  }
+}

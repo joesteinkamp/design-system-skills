@@ -1,0 +1,47 @@
+{
+  "schema_version": "design-inspect.manifest.v1",
+  "source": {
+    "target": "figma",
+    "input": "https://www.figma.com/design/abc/Example?node-id=2-1",
+    "file_key": "abc",
+    "node_id": "2:1",
+    "inspected_at": "2026-03-07T00:00:00.000Z"
+  },
+  "nodes": [
+    {
+      "id": "2:1",
+      "name": "Card/Featurd",
+      "type": "FRAME",
+      "children": []
+    }
+  ],
+  "components": [],
+  "tokens": [],
+  "layout": {
+    "relationships": [],
+    "spacing": [],
+    "alignment": []
+  },
+  "unresolved": [
+    {
+      "kind": "component",
+      "node_id": "2:1",
+      "reason": "Detached frame name looked component-like but did not exactly match catalog names or aliases.",
+      "reason_code": "detached_name_no_match",
+      "score": 0.6,
+      "candidates": ["Button"]
+    }
+  ],
+  "confidence": {
+    "overall": 0.6,
+    "mappings": [
+      {
+        "kind": "component",
+        "node_id": "2:1",
+        "method": "unresolved",
+        "score": 0.6,
+        "candidate": "Button"
+      }
+    ]
+  }
+}

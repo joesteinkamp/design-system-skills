@@ -1,0 +1,15 @@
+{
+  "button": {
+    "background": { "value": "{color.primary.background}", "type": "color" },
+    "foreground": { "value": "{color.primary.foreground}", "type": "color" },
+    "border-radius": { "value": "6px", "type": "borderRadius" },
+    "padding": { "value": "{spacing.component.padding}", "type": "spacing" }
+  },
+  "card": {
+    "background": { "value": "{color.surface.background}", "type": "color" },
+    "foreground": { "value": "{color.surface.foreground}", "type": "color" },
+    "border": { "value": "{color.surface.border}", "type": "color" },
+    "border-radius": { "value": "8px", "type": "borderRadius" },
+    "padding": { "value": "{spacing.lg}", "type": "spacing" }
+  }
+}

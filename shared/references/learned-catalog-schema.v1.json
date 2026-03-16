@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentskills.io/schemas/design-learned.catalog.v1.json",
+  "title": "design-learned catalog v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "updated_at", "entries"],
+  "properties": {
+    "schema_version": {
+      "const": "design-learned.catalog.v1"
+    },
+    "updated_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "entries": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/entry"
+      }
+    }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entry_id",
+        "kind",
+        "canonical_name",
+        "aliases",
+        "status",
+        "confidence",
+        "source_stats",
+        "last_writer",
+        "last_seen_at"
+      ],
+      "properties": {
+        "entry_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["component", "token", "layout"]
+        },
+        "canonical_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "profile": {
+          "type": "object"
+        },
+        "fingerprint": {
+          "type": "object"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["provisional", "promoted"]
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "source_stats": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "seen_count",
+            "confidence_sum",
+            "average_confidence",
+            "inspect_writes",
+            "map_writes"
+          ],
+          "properties": {
+            "seen_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "confidence_sum": {
+              "type": "number",
+              "minimum": 0
+            },
+            "average_confidence": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "inspect_writes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "map_writes": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "last_writer": {
+          "type": "string",
+          "enum": ["inspect", "map"]
+        },
+        "last_seen_at": {
+          "type": "string",
+          "minLength": 1
+        },
+        "promotion_context": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

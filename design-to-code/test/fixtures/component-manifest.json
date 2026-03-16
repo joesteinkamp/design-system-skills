@@ -1,0 +1,13 @@
+{
+  "components": [
+    {
+      "id": "cmp.badge",
+      "name": "Badge",
+      "aliases": ["Status Pill"]
+    },
+    {
+      "id": "cmp.stack",
+      "name": "Stack"
+    }
+  ]
+}

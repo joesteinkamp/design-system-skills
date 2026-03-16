@@ -1,0 +1,10 @@
+{
+  "name": "code-lint-skill",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "lint": "node scripts/code-lint.mjs",
+    "test": "node --test test/**/*.test.mjs"
+  }
+}

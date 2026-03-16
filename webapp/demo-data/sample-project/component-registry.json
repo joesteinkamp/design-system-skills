@@ -1,0 +1,6 @@
+{
+  "components": [
+    { "name": "Button", "category": "primitive", "path": "src/components/Button" },
+    { "name": "Card", "category": "composite", "path": "src/components/Card" }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "type": "object",
+  "required": ["schema_version", "source", "tokens", "contrast_checks"],
+  "properties": {
+    "schema_version": {
+      "const": "design-token.manifest.v1"
+    },
+    "source": {
+      "type": "object",
+      "required": ["project_root", "command", "created_at"],
+      "properties": {
+        "project_root": {
+          "type": "string",
+          "minLength": 1
+        },
+        "command": {
+          "type": "string",
+          "enum": ["create", "modify", "list"]
+        },
+        "created_at": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "tokens": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/TokenEntry"
+      }
+    },
+    "contrast_checks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ContrastCheck"
+      }
+    }
+  },
+  "$defs": {
+    "TokenEntry": {
+      "type": "object",
+      "required": ["name", "tier", "category", "value"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tier": {
+          "type": "string",
+          "enum": ["primitive", "semantic", "component"]
+        },
+        "category": {
+          "type": "string",
+          "enum": ["color", "spacing", "typography", "elevation", "border", "motion"]
+        },
+        "value": {
+          "$ref": "#/$defs/TokenValue"
+        },
+        "description": {
+          "type": "string"
+        },
+        "references": {
+          "type": "string"
+        }
+      }
+    },
+    "TokenValue": {
+      "type": "object",
+      "required": ["raw"],
+      "properties": {
+        "raw": {
+          "type": "string",
+          "minLength": 1
+        },
+        "oklch": {
+          "$ref": "#/$defs/OklchColor"
+        }
+      }
+    },
+    "OklchColor": {
+      "type": "object",
+      "required": ["l", "c", "h"],
+      "properties": {
+        "l": {
+          "type": "number"
+        },
+        "c": {
+          "type": "number"
+        },
+        "h": {
+          "type": "number"
+        },
+        "alpha": {
+          "type": "number"
+        }
+      }
+    },
+    "ContrastCheck": {
+      "type": "object",
+      "required": ["token_a", "token_b", "ratio", "passes_aa", "passes_aaa"],
+      "properties": {
+        "token_a": {
+          "type": "string",
+          "minLength": 1
+        },
+        "token_b": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ratio": {
+          "type": "number",
+          "minimum": 0
+        },
+        "passes_aa": {
+          "type": "boolean"
+        },
+        "passes_aaa": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

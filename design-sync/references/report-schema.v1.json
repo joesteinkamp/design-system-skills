@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentskills.io/schemas/design-sync.report.v1.json",
+  "title": "design-sync report artifact v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "source",
+    "coverage_gaps",
+    "color_checks",
+    "summary"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "design-sync.report.v1"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["project_root", "command", "target", "synced_at"],
+      "properties": {
+        "project_root": { "type": "string", "minLength": 1 },
+        "command": { "type": "string", "enum": ["push", "pull", "report"] },
+        "target": { "type": "string", "enum": ["pen", "figma", "auto"] },
+        "synced_at": { "type": "string", "minLength": 1 }
+      }
+    },
+    "coverage_gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["token_name", "present_in_code", "present_in_design", "detail"],
+        "properties": {
+          "token_name": { "type": "string", "minLength": 1 },
+          "present_in_code": { "type": "boolean" },
+          "present_in_design": { "type": "boolean" },
+          "detail": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "color_checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["token_name", "code_value", "design_value", "match"],
+        "properties": {
+          "token_name": { "type": "string", "minLength": 1 },
+          "code_value": { "type": "string", "minLength": 1 },
+          "design_value": { "type": "string", "minLength": 1 },
+          "match": { "type": "boolean" },
+          "delta": { "type": "number", "minimum": 0 }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total_tokens", "code_only", "design_only", "synced", "color_mismatches"],
+      "properties": {
+        "total_tokens": { "type": "number", "minimum": 0 },
+        "code_only": { "type": "number", "minimum": 0 },
+        "design_only": { "type": "number", "minimum": 0 },
+        "synced": { "type": "number", "minimum": 0 },
+        "color_mismatches": { "type": "number", "minimum": 0 }
+      }
+    }
+  }
+}

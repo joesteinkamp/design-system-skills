@@ -1,0 +1,110 @@
+{
+  "schema_version": "design-inspect.manifest.v1",
+  "source": {
+    "target": "figma",
+    "input": "https://www.figma.com/design/abc/Example?node-id=7-1",
+    "file_key": "abc",
+    "node_id": "7:1",
+    "inspected_at": "2026-03-07T00:00:00.000Z"
+  },
+  "nodes": [
+    {
+      "id": "7:1",
+      "name": "Frame 42",
+      "type": "FRAME",
+      "children": ["7:2", "7:3"],
+      "fingerprint": {
+        "structure_signature": "FRAME|VERTICAL|INSTANCE,TEXT|c2",
+        "node_type": "FRAME",
+        "layout_mode": "VERTICAL",
+        "child_types": ["INSTANCE", "TEXT"],
+        "child_count": 2,
+        "depth": 0,
+        "repetition_count": 2,
+        "token_categories": ["color", "spacing"],
+        "text_role": "unknown"
+      }
+    },
+    {
+      "id": "7:2",
+      "name": "Title",
+      "type": "TEXT",
+      "parent_id": "7:1",
+      "children": [],
+      "fingerprint": {
+        "structure_signature": "TEXT|NONE||c0",
+        "node_type": "TEXT",
+        "child_types": [],
+        "child_count": 0,
+        "depth": 1,
+        "repetition_count": 1,
+        "token_categories": [],
+        "text_role": "label"
+      }
+    },
+    {
+      "id": "7:3",
+      "name": "Primary CTA",
+      "type": "INSTANCE",
+      "parent_id": "7:1",
+      "children": [],
+      "fingerprint": {
+        "structure_signature": "INSTANCE|NONE||c0",
+        "node_type": "INSTANCE",
+        "child_types": [],
+        "child_count": 0,
+        "depth": 1,
+        "repetition_count": 1,
+        "token_categories": [],
+        "text_role": "action"
+      }
+    }
+  ],
+  "components": [],
+  "tokens": [],
+  "layout": {
+    "relationships": [
+      {
+        "parent_id": "7:1",
+        "child_id": "7:2"
+      },
+      {
+        "parent_id": "7:1",
+        "child_id": "7:3"
+      }
+    ],
+    "spacing": [],
+    "alignment": []
+  },
+  "unresolved": [
+    {
+      "kind": "component",
+      "node_id": "7:1",
+      "reason": "No component match met weighted fingerprint threshold.",
+      "reason_code": "component_fingerprint_low_confidence",
+      "score": 0.64,
+      "candidates": ["Button"],
+      "evidence": {
+        "method": "fingerprint-weighted",
+        "structure_score": 0.9,
+        "token_score": 0.5,
+        "composition_score": 0.8,
+        "text_role_score": 0.1,
+        "weighted_score": 0.64,
+        "threshold": 0.78
+      }
+    }
+  ],
+  "confidence": {
+    "overall": 0.64,
+    "mappings": [
+      {
+        "kind": "component",
+        "node_id": "7:1",
+        "method": "unresolved",
+        "score": 0.64,
+        "candidate": "Button"
+      }
+    ]
+  }
+}

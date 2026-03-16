@@ -1,0 +1,88 @@
+{
+  "schema_version": "design-lint.report.v1",
+  "source": {
+    "target": "figma",
+    "inspect_manifest_path": "/home/jsteinka/projects/design-system-skills/design-lint/test/fixtures/inspect.manifest.valid.json",
+    "file_key": "abc",
+    "node_id": "1:2",
+    "linted_at": "2026-03-16T03:26:47.497Z"
+  },
+  "summary": {
+    "nodes_checked": 2,
+    "checks_run": 6,
+    "errors": 0,
+    "warnings": 5,
+    "suggestions": 0,
+    "pass": false
+  },
+  "checks": [
+    {
+      "id": "spacing-scale",
+      "status": "warn",
+      "detail": "errors=0, warnings=1, suggestions=0"
+    },
+    {
+      "id": "typography-scale",
+      "status": "warn",
+      "detail": "errors=0, warnings=2, suggestions=0"
+    },
+    {
+      "id": "contrast",
+      "status": "warn",
+      "detail": "errors=0, warnings=1, suggestions=0"
+    },
+    {
+      "id": "responsive-coverage",
+      "status": "pass",
+      "detail": "errors=0, warnings=0, suggestions=0"
+    },
+    {
+      "id": "figma-specific",
+      "status": "warn",
+      "detail": "errors=0, warnings=1, suggestions=0"
+    },
+    {
+      "id": "token-drift",
+      "status": "pass",
+      "detail": "errors=0, warnings=0, suggestions=0"
+    }
+  ],
+  "violations": [
+    {
+      "rule_id": "spacing/scale",
+      "severity": "warning",
+      "message": "Gap value 7 is not on the approved spacing scale.",
+      "node_id": "1:3",
+      "suggestion": "Use one of: 0, 2, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64"
+    },
+    {
+      "rule_id": "typography/scale",
+      "severity": "warning",
+      "message": "Typography value #666666 is outside the approved type scale.",
+      "node_id": "1:3",
+      "suggestion": "Use one of: 10, 12, 14, 16, 18, 20, 24, 28, 32, 40, 48"
+    },
+    {
+      "rule_id": "typography/scale",
+      "severity": "warning",
+      "message": "Typography value 13px is outside the approved type scale.",
+      "node_id": "1:3",
+      "suggestion": "Use one of: 10, 12, 14, 16, 18, 20, 24, 28, 32, 40, 48"
+    },
+    {
+      "rule_id": "a11y/contrast",
+      "severity": "warning",
+      "message": "Contrast ratio 1.28 is below 4.50.",
+      "node_id": "1:3",
+      "suggestion": "Use token pairs that satisfy WCAG contrast targets."
+    },
+    {
+      "rule_id": "figma/detached-or-override",
+      "severity": "warning",
+      "message": "Detached local override found",
+      "node_id": "1:3",
+      "node_link": "https://www.figma.com/design/abc/lint-target?node-id=1-3",
+      "suggestion": "Rebind to library components or remove unsafe local overrides."
+    }
+  ]
+}

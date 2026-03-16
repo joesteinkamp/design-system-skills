@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentskills.io/schemas/explainer.result.v1.json",
+  "title": "explainer result artifact v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "source", "query", "result"],
+  "properties": {
+    "schema_version": {
+      "const": "explainer.result.v1"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["explained_at"],
+      "properties": {
+        "docs_machine_path": { "type": "string" },
+        "component_manifest_path": { "type": "string" },
+        "explained_at": { "type": "string", "minLength": 1 }
+      }
+    },
+    "query": {
+      "$ref": "#/$defs/explain_query"
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["query", "found", "explanation"],
+      "properties": {
+        "query": { "$ref": "#/$defs/explain_query" },
+        "found": { "type": "boolean" },
+        "explanation": { "type": "string", "minLength": 1 },
+        "related_components": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "conventions": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "explain_query": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "subject"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["component", "convention", "token", "general"]
+        },
+        "subject": { "type": "string", "minLength": 1 }
+        }
+    }
+  }
+}
